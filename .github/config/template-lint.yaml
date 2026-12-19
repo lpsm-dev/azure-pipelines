@@ -1,0 +1,4 @@
+---
+rules:
+  key-duplicates: enable
+  document-start: disable
