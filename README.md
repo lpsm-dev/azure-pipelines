@@ -19,6 +19,8 @@ jobs:
 
 The Silver scan uses local or built-in Gitleaks rules. Set `SECRET_DETECTION_CONFIG_FILE` to a reviewed file to override them. The previous automatic download is removed. Use `SECRET_DETECTION_MODE=git` to inspect available history and configure checkout depth accordingly. The Bronze scan checks HEAD when enabled on develop.
 
+With `gitleaks` as the only selection, the [job selector](templates/Silver/Static-Tests/jobs.yml) includes `SecretDetection`. Its [scan step](templates/Silver/Static-Tests/Steps/secret-detection.yml) scans the directory by default. A file removed in an earlier commit is outside that scan.
+
 ## Local development
 
 Install yamllint, [Task](https://taskfile.dev/), [Lefthook](https://lefthook.dev/), [Gitleaks](https://github.com/gitleaks/gitleaks) and [actionlint](https://github.com/rhysd/actionlint).
