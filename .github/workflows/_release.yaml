@@ -4,44 +4,47 @@ name: Manual - Release
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: manual-release
+  cancel-in-progress: false
 
 jobs:
   release:
     name: Release
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
       contents: write
       issues: write
       pull-requests: write
-    if: ${{ github.ref == 'refs/heads/main' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
-      - name: Setup node
-        uses: actions/setup-node@v4
+          persist-credentials: false
+      - name: Require the previous changelog review to be complete
+        uses: lpsm-dev/lpsm-dev/.github/actions/propose-generated@9a0e3ef5b06e3decd545d88418bf8dff51e56623
         with:
-          node-version: "lts/*"
-      - name: Copy rules
+          kind: changelog
+          preflight: 'true'
+      - name: Setup Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7
+        with:
+          node-version: 'lts/*'
+          package-manager-cache: false
+      - name: Install release tools
         run: |
-          cp .github/config/.releaserc.json .
-      - name: Install dependencies
-        run: |
-          npm install --location=global semantic-release@23.0.0 \
-            @semantic-release/changelog@6.0.3 \
-            @semantic-release/commit-analyzer@11.1.0 \
-            @semantic-release/exec@6.0.3 \
-            @semantic-release/git@10.0.1 \
-            @semantic-release/gitlab@13.0.2 \
-            @semantic-release/npm@11.0.2 \
-            @semantic-release/release-notes-generator@12.1.0 \
-            @commitlint/cli@18.4.4 \
-            @commitlint/config-conventional@18.4.4 \
-            conventional-changelog-conventionalcommits@7.0.2
-      - name: Release
-        run: npx semantic-release
+          npm ci --prefix .github/config/release --ignore-scripts
+          cp .github/config/.releaserc.json .github/config/release/
+      - name: Publish tags and generate the changelog locally
+        run: .github/config/release/node_modules/.bin/semantic-release --extends ./.github/config/release/.releaserc.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Queue changelog for review
+        uses: lpsm-dev/lpsm-dev/.github/actions/propose-generated@9a0e3ef5b06e3decd545d88418bf8dff51e56623
+        with:
+          kind: changelog
