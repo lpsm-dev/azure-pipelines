@@ -57,6 +57,7 @@ tasks:
   check:
     desc: Verify the working tree and run project checks
     cmds:
+      - python3 -B .github/tests/test-release-policy.py
       - git diff --check
       - task: staged
       - task: test
