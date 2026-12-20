@@ -15,6 +15,17 @@ Use yamllint, actionlint, Task v3, Lefthook v2 and Gitleaks v8.30 or newer. Revi
 
 The staged scan covers only the index. Review the full diff before opening a pull request.
 
+## Check a change to the Silver selector
+
+Run `yamllint -c .github/config/template-lint.yaml templates` from the root. A clean run prints no errors. Then preview the [README example](README.md#choose-a-template) in Azure DevOps. Check the expanded job names before queuing a build.
+
+| Selection | Expected job |
+| --- | --- |
+| `gitleaks` | `SecretDetection` |
+| `commitlint` | `CommitLint` |
+
+For a change to history scanning, record the checkout depth and which commits the agent can see. Share job names and outcomes without scanner output.
+
 ## Pull requests
 
 1. Branch from the latest main. Keep each change focused.
