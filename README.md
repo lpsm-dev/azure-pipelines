@@ -9,9 +9,8 @@ Reuse build, scan and deployment steps across Azure DevOps projects.
 
 <!-- START_TABLE_OF_CONTENTS -->
 
-1\. [Azure Pipelines templates](#azure-pipelines-templates)<br>
-&nbsp;&nbsp;&nbsp;1\.1. [1. Choose a template](#1-choose-a-template)<br>
-&nbsp;&nbsp;&nbsp;1\.2. [2. Local development](#2-local-development)<br>
+[1. Choose a template](#1-choose-a-template)<br>
+[2. Local development](#2-local-development)<br>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
