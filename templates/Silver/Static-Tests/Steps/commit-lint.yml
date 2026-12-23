@@ -24,7 +24,9 @@ steps:
     displayName: Install commit-lint dependencies
 
   - bash: |
-      echo $(Build.SourceVersionMessage) | \
+      printf '%s\n' "$COMMIT_MSG" | \
         npx commitlint -x @commitlint/config-conventional --verbose
     displayName: Running commit-lint
     continueOnError: ${{ parameters.continueError }}
+    env:
+      COMMIT_MSG: $(Build.SourceVersionMessage)
