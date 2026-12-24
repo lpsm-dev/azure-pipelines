@@ -7,12 +7,12 @@ Reuse build, scan and deployment steps across Azure DevOps projects.
 
 [Leia em português](README.pt-BR.md)
 
+[![CI](https://github.com/lpsm-dev/azure-pipelines/actions/workflows/_task-check.yaml/badge.svg)](https://github.com/lpsm-dev/azure-pipelines/actions/workflows/_task-check.yaml)
+
 <!-- START_TABLE_OF_CONTENTS -->
 
 [1. Choose a template](#1-choose-a-template)<br>
 [2. Local development](#2-local-development)<br>
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- END_TABLE_OF_CONTENTS -->
 
