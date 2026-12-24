@@ -17,7 +17,7 @@ The staged scan covers only the index. Review the full diff before opening a pul
 
 ## Check a change to the Silver selector
 
-Run `yamllint -c .github/config/template-lint.yaml templates` from the root. A clean run prints no errors. Then preview the [README example](README.md#choose-a-template) in Azure DevOps. Check the expanded job names before queuing a build.
+Run `yamllint -c .github/config/template-lint.yaml templates` from the root. A clean run prints no errors. Then preview the [README example](README.md#1-choose-a-template) in Azure DevOps. Check the expanded job names before queuing a build.
 
 | Selection | Expected job |
 | --- | --- |
