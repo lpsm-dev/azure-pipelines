@@ -7,7 +7,7 @@ Reuse build, scan and deployment steps across Azure DevOps projects.
 
 [Leia em português](README.pt-BR.md)
 
-[CI](https://github.com/lpsm-dev/azure-pipelines/actions/workflows/_task-check.yaml)
+[![CI](https://github.com/lpsm-dev/azure-pipelines/actions/workflows/_task-check.yaml/badge.svg)](https://github.com/lpsm-dev/azure-pipelines/actions/workflows/_task-check.yaml)
 
 <!-- START_TABLE_OF_CONTENTS -->
 
