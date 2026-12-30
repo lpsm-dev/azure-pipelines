@@ -27,7 +27,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Require the previous changelog review to be complete
-        uses: lpsm-dev/lpsm-dev/.github/actions/propose-generated@49ca36d1617849d416085e17bc27b8c2b5b191a8
+        uses: lpsm-dev/lpsm-dev/.github/actions/propose-generated@2f266685f19c247ee17f70af18e158e3c5eef947
         with:
           kind: changelog
           preflight: 'true'
@@ -45,6 +45,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Queue changelog for review
-        uses: lpsm-dev/lpsm-dev/.github/actions/propose-generated@49ca36d1617849d416085e17bc27b8c2b5b191a8
+        uses: lpsm-dev/lpsm-dev/.github/actions/propose-generated@2f266685f19c247ee17f70af18e158e3c5eef947
         with:
           kind: changelog
